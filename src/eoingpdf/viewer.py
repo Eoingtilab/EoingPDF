@@ -209,11 +209,14 @@ class PdfViewer(QDialog):
         self.print_button = QPushButton()
         set_action_icon(self.print_button, 'print')
         self.print_button.setFixedSize(34, 32)
-        self.print_button.setToolTip(tr('인쇄 준비'))
-        self.print_button.setAccessibleName(tr('인쇄 준비'))
+        self.print_button.setToolTip(tr('인쇄'))
+        self.print_button.setAccessibleName(tr('인쇄'))
         apply_style(self.print_button, 'QPushButton {padding:0;}')
         from .viewer_workspace import action_menu
         print_menu = action_menu(self.print_button)
+        self.print_action = print_menu.addAction(action_icon('print', print_menu), tr('인쇄하기 · Ctrl+P'))
+        self.print_action.triggered.connect(self.print_document)
+        print_menu.addSeparator()
         for title, action in [(tr('밝은 인쇄용 사본'), 'print_light'), (tr('4쪽 모아찍기'), 'four_up'), (tr('소책자 인쇄 배치'), 'booklet')]:
             item = print_menu.addAction(tool_icon(action, 'view', print_menu), tr(title))
             item.triggered.connect(lambda checked=False, key=action: self.diagnostic_action(key))
@@ -421,7 +424,7 @@ class PdfViewer(QDialog):
         bind_key('Ctrl+S', self.save_changes)
         bind_key('Ctrl+O', self.choose_pdf)
         bind_key('Ctrl+W', self.close)
-        bind_key('Ctrl+P', lambda: self.print_button.showMenu())
+        bind_key('Ctrl+P', self.print_document)
         bind_key('Ctrl+I', self.open_pdf_info)
         bind_key('Ctrl+M', lambda: self.toggle_multi_tool())
         bind_key('Ctrl+D', self.open_sign_draw)
@@ -1057,6 +1060,28 @@ class PdfViewer(QDialog):
                 self.thumbnail_timer.start(30)
         except Exception:
             pass
+
+    def print_document(self):
+        if self.path is None or self.count == 0:
+            QMessageBox.information(self, tr('인쇄하기'), tr('먼저 PDF 파일을 열어 주세요.'))
+            return
+        from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
+        from .printing import print_pdf
+
+        printer = QPrinter(QPrinter.HighResolution)
+        printer.setDocName(self.original_path.name)
+        dialog = QPrintDialog(printer, self)
+        dialog.setWindowTitle(tr('인쇄하기'))
+        dialog.setMinMax(1, self.count)
+        dialog.setFromTo(1, self.count)
+        dialog.setOption(QAbstractPrintDialog.PrintPageRange, True)
+        if dialog.exec() != QDialog.Accepted:
+            return
+        try:
+            path = self.stage_current_preview(display=False)
+            print_pdf(path, self.password, printer)
+        except Exception as error:
+            QMessageBox.warning(self, tr('인쇄 실패'), str(error))
 
     def choose_pdf(self):
         from .license_ui import ensure_license

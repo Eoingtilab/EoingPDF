@@ -54,7 +54,7 @@ def test_print_menu_starts_diagnostics_and_routes_tools(tmp_path, monkeypatch):
         menu = viewer.print_button.menu()
         menu.aboutToShow.emit()
         assert diagnostics == [(source, 'print')]
-        for action in menu.actions():
+        for action in menu.actions()[2:]:
             action.trigger()
         assert calls == ['print_light', 'four_up', 'booklet']
     finally:

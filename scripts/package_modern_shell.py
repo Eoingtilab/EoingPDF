@@ -23,6 +23,12 @@ NAMESPACES = {
 
 
 def makeappx():
+    explicit = os.environ.get('EOINGPDF_MAKEAPPX')
+    if explicit:
+        candidate = Path(explicit)
+        if not candidate.is_file():
+            raise ValueError('EOINGPDF_MAKEAPPX 경로에서 MakeAppx.exe를 찾을 수 없습니다.')
+        return candidate
     folder = Path(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)')) / 'Windows Kits/10/bin'
     versions = sorted((p for p in folder.glob('*') if re.fullmatch(r'\d+(?:\.\d+){3}', p.name)),
                       key=lambda p: tuple(map(int, p.name.split('.'))), reverse=True)

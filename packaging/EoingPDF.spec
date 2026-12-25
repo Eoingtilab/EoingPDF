@@ -31,7 +31,7 @@ a = Analysis(
 # Qt expects the Windows ICU API. A similarly named third-party ICU on PATH
 # exports version-suffixed symbols and makes a frozen app fail at import.
 # Windows 10/11 provides the required system DLL; never bundle a PATH copy.
-allowed_qt = {'qt6core.dll', 'qt6gui.dll', 'qt6widgets.dll', 'qt6network.dll'}
+allowed_qt = {'qt6core.dll', 'qt6gui.dll', 'qt6widgets.dll', 'qt6network.dll', 'qt6printsupport.dll'}
 def needed(entry):
     name = Path(entry[0]).name.lower()
     if name == 'eoingpdf.explorer.dll':

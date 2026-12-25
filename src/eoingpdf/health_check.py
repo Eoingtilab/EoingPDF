@@ -82,6 +82,18 @@ def main(arguments):
                     assert probe[0].get_images()
                 assert window.undo_edit() and not editor.stamps and not window.dirty
                 assert window.redo_edit() and len(editor.stamps) == 1 and window.dirty
+                # Exercise the same bundled Qt print engine used by Ctrl+P,
+                # using only a synthetic draft and a temporary PDF output.
+                from PySide6.QtPrintSupport import QPrinter
+                from .printing import print_pdf
+                assert window.print_button.menu().actions()[0] is window.print_action
+                printed = Path(folder) / 'printed.pdf'
+                printer = QPrinter(QPrinter.HighResolution)
+                printer.setOutputFormat(QPrinter.PdfFormat)
+                printer.setOutputFileName(str(printed))
+                print_pdf(window.stage_current_preview(display=False), window.password, printer)
+                with pdf.open(printed) as result:
+                    assert result.page_count == 2
                 from .tool_browser import ToolBrowser
                 tools = ToolBrowser(window)
                 tools.search.setText('watermark')

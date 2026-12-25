@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2.5.3
+
+- **일반 인쇄 추가**: Ctrl+P로 Windows 인쇄 창을 바로 열고, 인쇄 메뉴 맨 위에 인쇄하기를 배치했습니다. 현재 작업 중인 페이지 순서와 도장 등 변경 내용도 인쇄에 반영합니다.
+
 ## 2.5.2 — 2026-11-28
 
 - **오른쪽 도구 목록 떨림 및 설명 잘림 수정 (`inline_tools.py`, `tool_browser.py`)**: 도구 카탈로그(`stirlingToolCatalog`)에 `ScrollBarAlwaysOff`, `ScrollPerPixel`, `QListView.Adjust`를 적용하고 `ToolDelegate.sizeHint()` 계산 시 항목 여백·테두리를 반영해 창/패널 폭 경계에서 가로 스크롤바가 깜빡이며 목록이 떨리거나 카드 설명 하단이 잘리는 문제를 해결했습니다.

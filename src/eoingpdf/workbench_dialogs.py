@@ -541,7 +541,7 @@ class ShortcutsDialog(QDialog):
                 ('Ctrl+O', tr('PDF 열기')),
                 ('Ctrl+S', tr('사본 저장 (원본 보존)')),
                 ('Ctrl+Shift+S', tr('다른 이름으로 저장 · 15종 형식 내보내기')),
-                ('Ctrl+P', tr('인쇄 준비 메뉴 열기')),
+                ('Ctrl+P', tr('인쇄 창 열기')),
                 ('Ctrl+I', tr('PDF 상세 정보 · 규격 검사')),
                 ('Ctrl+W', tr('현재 문서 창 닫기')),
             )),
